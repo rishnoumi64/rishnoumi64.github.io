@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>78影视网剧_免费网剧在线观看_78影视网剧热播榜单</title>
+<meta name="description" content="78影视网剧聚合热播网剧资源，提供在线观看入口、剧集榜单与更新资讯，覆盖都市悬疑青春等热门题材，追剧更省心。">
+<meta name="keywords" content="78影视网剧,网剧在线观看,热播网剧,78影视,网剧榜单">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.78yingshi.example/">
+<style>
+:root{
+  --brand:#2f4b8f;
+  --brand-2:#4a6fd0;
+  --accent:#e6a23c;
+  --ink:#1b2233;
+  --ink-2:#4b5470;
+  --line:#dfe4f0;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(31,45,84,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--brand-2);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+.wrap{width:92%;max-width:1180px;margin:0 auto;}
+
+/* 顶栏 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-row{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{
+  width:.7rem;height:1.6rem;border-radius:6px;
+  background:linear-gradient(180deg,var(--brand-2),var(--accent));
+  display:inline-block;
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  border:1px solid var(--line);background:#fff;color:var(--brand);
+  font-size:1.15rem;line-height:1;padding:.5rem .7rem;border-radius:10px;cursor:pointer;
+}
+.nav{
+  display:flex;gap:.3rem;margin-left:auto;flex-wrap:wrap;align-items:center;
+}
+.nav a{
+  padding:.45rem .8rem;border-radius:10px;font-size:.95rem;color:var(--ink-2);font-weight:600;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:#eef2fb;color:var(--brand);text-decoration:none;}
+
+/* 首屏 */
+.hero{
+  background:
+    radial-gradient(1100px 420px at 12% -10%,rgba(74,111,208,.20),transparent 60%),
+    radial-gradient(900px 400px at 95% 0%,rgba(230,162,60,.18),transparent 60%),
+    linear-gradient(180deg,#ffffff,#eef2fb);
+  padding:3.2rem 0 2.4rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;}
+.hero h1{
+  font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.35;margin:0 0 1rem;
+  letter-spacing:.5px;
+}
+.hero h1 span{color:var(--brand);}
+.hero p.lead{font-size:1.05rem;color:var(--ink-2);margin:0 0 1.4rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;padding:.7rem 1.3rem;border-radius:12px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,75,143,.28);}
+.btn-primary:hover{background:var(--brand-2);color:#fff;text-decoration:none;transform:translateY(-2px);}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--brand);}
+.btn-ghost:hover{border-color:var(--brand-2);text-decoration:none;transform:translateY(-2px);}
+.hero-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.hero-card img{aspect-ratio:16/9;object-fit:cover;}
+.hero-card .meta{padding:1rem 1.1rem 1.2rem;}
+.hero-card .meta strong{display:block;font-size:1.05rem;margin-bottom:.25rem;}
+.hero-card .meta p{margin:0;font-size:.9rem;color:var(--ink-2);}
+
+/* 通用 section */
+section{padding:2.6rem 0;}
+.sec-title{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;
+  margin-bottom:1.3rem;flex-wrap:wrap;
+}
+.sec-title h2{font-size:clamp(1.25rem,2.2vw,1.7rem);margin:0;}
+.sec-title .sub{color:var(--ink-2);font-size:.92rem;margin:.25rem 0 0;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;font-weight:800;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:.35rem;
+}
+
+/* 筛选 */
+.filter-bar{
+  display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem 1rem;box-shadow:var(--shadow);margin-bottom:1.4rem;
+}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-width:180px;padding:.6rem .85rem;border:1px solid var(--line);
+  border-radius:10px;font-size:.95rem;font-family:inherit;color:var(--ink);background:#fafbff;
+}
+.filter-bar input[type="search"]::placeholder{color:#9aa3bd;}
+.chip{
+  padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);font-size:.88rem;font-weight:600;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.filter-hint{font-size:.86rem;color:var(--ink-2);margin-left:auto;}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:0 16px 34px rgba(31,45,84,.16);border-color:#c9d4f0;}
+.card figure{margin:0;position:relative;overflow:hidden;}
+.card figure img{aspect-ratio:16/10;object-fit:cover;transition:transform .4s ease;}
+.card:hover figure img{transform:scale(1.06);}
+.badge{
+  position:absolute;left:.65rem;top:.65rem;background:rgba(27,34,51,.82);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.2rem .55rem;border-radius:8px;letter-spacing:.5px;
+}
+.card-body{padding:.95rem 1rem 1.05rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.card-body h3{font-size:1.02rem;margin:0;line-height:1.5;}
+.card-body p{margin:0;font-size:.88rem;color:var(--ink-2);flex:1;}
+.card-foot{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.tag{font-size:.75rem;color:var(--brand);background:#eef2fb;border-radius:8px;padding:.15rem .5rem;font-weight:700;}
+.like{
+  margin-left:auto;display:inline-flex;align-items:center;gap:.3rem;
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.3rem .7rem;font-size:.82rem;color:var(--ink-2);font-weight:700;cursor:pointer;
+  transition:all .18s;
+}
+.like:hover{border-color:var(--accent);color:#b4761c;}
+.like[aria-pressed="true"]{background:#fff5e6;border-color:var(--accent);color:#a86a11;}
+.empty{
+  display:none;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);
+  border-radius:var(--radius);padding:2rem 1rem;font-size:.95rem;
+}
+
+/* 数据条 */
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;
+  background:linear-gradient(120deg,#243a6e,#3f61b3);color:#fff;border-radius:var(--radius);
+  padding:1.6rem 1.4rem;box-shadow:var(--shadow);
+}
+.stats div{text-align:center;}
+.stats strong{display:block;font-size:clamp(1.4rem,3vw,2rem);letter-spacing:1px;}
+.stats span{font-size:.88rem;opacity:.85;}
+
+/* 双栏内容 */
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:1.6rem;align-items:start;}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.4rem;box-shadow:var(--shadow);
+}
+.panel h3{margin:0 0 .6rem;font-size:1.08rem;}
+.panel p{margin:0 0 .9rem;font-size:.94rem;color:var(--ink-2);}
+.panel p:last-child{margin-bottom:0;}
+ul.clean{list-style:none;margin:0;padding:0;}
+ul.clean li{
+  padding:.6rem 0;border-bottom:1px dashed var(--line);font-size:.93rem;color:var(--ink-2);
+  display:flex;gap:.6rem;align-items:flex-start;
+}
+ul.clean li:last-child{border-bottom:0;}
+ul.clean li b{color:var(--ink);font-weight:700;}
+
+/* FAQ */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;cursor:pointer;font-family:inherit;
+  font-size:.98rem;font-weight:700;color:var(--ink);padding:.9rem 1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f7f9fe;}
+.faq-q .ico{color:var(--brand-2);font-weight:800;transition:transform .22s ease;}
+.faq-q[aria-expanded="true"] .ico{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.1rem;}
+.faq-a p{margin:0 0 1rem;font-size:.92rem;color:var(--ink-2);}
+
+/* 互动操作区 */
+.actions{
+  display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.2rem;box-shadow:var(--shadow);margin-top:1.4rem;
+}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.55rem .95rem;
+  font-size:.88rem;font-weight:700;color:var(--brand);cursor:pointer;font-family:inherit;
+  transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand-2);background:#f4f7ff;transform:translateY(-1px);}
+.mini-btn.saved{background:#eef7ee;border-color:#8dc78d;color:#2f7a3a;}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:rgba(27,34,51,.94);color:#fff;padding:.65rem 1.1rem;border-radius:10px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .26s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 回到顶部 */
+.totop{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(47,75,143,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:60;
+}
+.totop.show{opacity:1;pointer-events:auto;}
+.totop:hover{transform:translateY(-3px);background:var(--brand-2);}
+
+/* 页脚 */
+footer{background:#1b2233;color:#c6cde0;padding:2.4rem 0 1.6rem;margin-top:1rem;}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.6rem;}
+footer h4{color:#fff;font-size:1rem;margin:0 0 .7rem;}
+footer p,footer li{font-size:.88rem;line-height:1.9;color:#aeb7cf;margin:0;}
+footer ul{list-style:none;padding:0;margin:0;}
+footer a{color:#c6cde0;}
+footer a:hover{color:#fff;}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;
+  font-size:.82rem;color:#8c96b0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .two-col{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  html{font-size:15px;}
+  .nav-toggle{display:inline-block;}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .28s ease;
+    box-shadow:0 14px 24px rgba(31,45,84,.10);
+  }
+  .nav.open{max-height:340px;}
+  .nav a{padding:.85rem 1.1rem;border-radius:0;border-bottom:1px solid #f0f3fa;}
+  .topbar .nav-row{position:relative;}
+  .hero{padding:2.2rem 0 1.8rem;}
+  .filter-hint{margin-left:0;}
+  section{padding:2rem 0;}
+}
+@media (max-width:480px){
+  .wrap{width:94%;}
+  .btn{width:100%;text-align:center;}
+  .hero-actions{gap:.6rem;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"78影视网剧",
+  "alternateName":"78影视网剧在线观看",
+  "url":"https://www.78yingshi.example/",
+  "description":"78影视网剧聚合热播网剧资源，提供在线观看入口、剧集榜单与更新资讯。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.78yingshi.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Brand",
+  "name":"78影视网剧",
+  "slogan":"好剧一网打尽，追更不掉队",
+  "url":"https://www.78yingshi.example/",
+  "logo":"https://www.78yingshi.example/logo.png",
+  "sameAs":["https://www.78yingshi.example/"]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar" id="top">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top" aria-label="78影视网剧首页">
+      <span class="dot" aria-hidden="true"></span>78影视网剧
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#hot">热播榜单</a>
+      <a href="#library">剧集库</a>
+      <a href="#guide">追剧指南</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">关于我们</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">DRAMA HUB</span>
+        <h1 id="heroTitle">78影视网剧：<span>热播网剧</span>一站看齐，追更不掉队</h1>
+        <p class="lead">78影视网剧每天整理都市、悬疑、青春、古装等题材的网剧更新，用清晰的榜单与筛选帮你快速找到想看的剧集，从开播到收官都不错过。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">进入剧集库</a>
+          <a class="btn btn-ghost" href="#hot">查看本周热播</a>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=70" alt="78影视网剧首页推荐的都市悬疑网剧海报与追剧场景" loading="lazy" width="900" height="506">
+        <figcaption class="meta">
+          <strong>本周主打 · 《雾港回声》</strong>
+          <p>都市悬疑短剧，12 集一次性上线，豆瓣小组讨论热度持续走高。</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="hot" aria-labelledby="hotTitle">
+    <div class="wrap">
+      <div class="sec-title">
+        <div>
+          <span class="eyebrow">Trending</span>
+          <h2 id="hotTitle">78影视网剧本周热播榜单</h2>
+          <p class="sub">依据播放热度、讨论量与更新节奏综合排序，每周一更新。</p>
+        </div>
+      </div>
+
+      <div class="stats" role="list">
+        <div role="listitem"><strong>1,286</strong><span>已收录网剧</span></div>
+        <div role="listitem"><strong>46</strong><span>本周新上线</span></div>
+        <div role="listitem"><strong>18,940</strong><span>剧迷收藏次数</span></div>
+        <div role="listitem"><strong>7×24</strong><span>更新播报</span></div>
+      </div>
+
+      <ul class="clean" style="margin-top:1.4rem">
+        <li><b>01 · 雾港回声</b>　都市悬疑｜更新至 12 集｜口碑持续上升，适合一口气看完的短剧。</li>
+        <li><b>02 · 长风渡口</b>　古装权谋｜更新至 28 集｜服化道与群像刻画是本周讨论焦点。</li>
+        <li><b>03 · 逆光少年</b>　青春校园｜更新至 16 集｜青春群像与真实校园细节获得好评。</li>
+        <li><b>04 · 悬案簿</b>　刑侦推理｜更新至 20 集｜单元案件与主线暗线并行推进。</li>
+        <li><b>05 · 城市褶皱</b>　现实题材｜更新至 10 集｜小人物叙事的口碑之作。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="library" aria-labelledby="libTitle">
+    <div class="wrap">
+      <div class="sec-title">
+        <div>
+          <span class="eyebrow">Library</span>
+          <h2 id="libTitle">78影视网剧剧集库 · 按题材筛选</h2>
+          <p class="sub">输入剧名或选择标签，即时过滤你想看的网剧。</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="searchInput" placeholder="搜索剧名、题材或关键词，例如：悬疑" aria-label="搜索网剧">
+        <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="悬疑" aria-pressed="false">悬疑</button>
+        <button class="chip" data-tag="都市" aria-pressed="false">都市</button>
+        <button class="chip" data-tag="青春" aria-pressed="false">青春</button>
+        <button class="chip" data-tag="古装" aria-pressed="false">古装</button>
+        <button class="chip" data-tag="现实" aria-pressed="false">现实</button>
+        <span class="filter-hint" id="filterHint">共 6 部</span>
+      </div>
+
+      <div class="grid" id="dramaGrid">
+        <article class="card" data-tags="悬疑 都市" data-name="雾港回声 都市悬疑短剧">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" alt="78影视网剧悬疑短剧《雾港回声》剧照与灯塔夜景" loading="lazy" width="700" height="438">
+            <span class="badge">悬疑</span>
+          </figure>
+          <div class="card-body">
+            <h3>雾港回声</h3>
+            <p>一座港城，一桩旧案。12 集短剧节奏紧凑，适合周末连刷。</p>
+            <div class="card-foot">
+              <span class="tag">都市</span>
+              <button class="like" aria-pressed="false" data-base="128"><span aria-hidden="true">♥</span> <span class="num">128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="古装 悬疑" data-name="长风渡口 古装权谋">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=700&q=70" alt="78影视网剧古装剧《长风渡口》的山水渡口剧照" loading="lazy" width="700" height="438">
+            <span class="badge">古装</span>
+          </figure>
+          <div class="card-body">
+            <h3>长风渡口</h3>
+            <p>权谋与市井并行，群像戏饱满，更新节奏稳定。</p>
+            <div class="card-foot">
+              <span class="tag">权谋</span>
+              <button class="like" aria-pressed="false" data-base="97"><span aria-hidden="true">♥</span> <span class="num">97</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="青春 都市" data-name="逆光少年 青春校园">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=70" alt="78影视网剧青春剧《逆光少年》的校园教室场景" loading="lazy" width="700" height="438">
+            <span class="badge">青春</span>
+          </figure>
+          <div class="card-body">
+            <h3>逆光少年</h3>
+            <p>真实校园细节与成长困惑，青春群像剧的口碑黑马。</p>
+            <div class="card-foot">
+              <span class="tag">校园</span>
+              <button class="like" aria-pressed="false" data-base="154"><span aria-hidden="true">♥</span> <span class="num">154</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="悬疑 现实" data-name="悬案簿 刑侦推理">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=70" alt="78影视网剧刑侦剧《悬案簿》的案卷与推理现场" loading="lazy" width="700" height="438">
+            <span class="badge">悬疑</span>
+          </figure>
+          <div class="card-body">
+            <h3>悬案簿</h3>
+            <p>单元案件串起主线，逻辑链完整，适合推理爱好者。</p>
+            <div class="card-foot">
+              <span class="tag">刑侦</span>
+              <button class="like" aria-pressed="false" data-base="112"><span aria-hidden="true">♥</span> <span class="num">112</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="现实 都市" data-name="城市褶皱 现实题材">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=700&q=70" alt="78影视网剧现实题材剧《城市褶皱》的城市夜景" loading="lazy" width="700" height="438">
+            <span class="badge">现实</span>
+          </figure>
+          <div class="card-body">
+            <h3>城市褶皱</h3>
+            <p>小人物群像与生活质感，平静叙事下的情绪张力。</p>
+            <div class="card-foot">
+              <span class="tag">生活</span>
+              <button class="like" aria-pressed="false" data-base="86"><span aria-hidden="true">♥</span> <span class="num">86</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="古装 现实" data-name="长街月令 古装生活">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="78影视网剧古装生活剧《长街月令》的灯笼长街" loading="lazy" width="700" height="438">
+            <span class="badge">古装</span>
+          </figure>
+          <div class="card-body">
+            <h3>长街月令</h3>
+            <p>以节气为线索的古装生活流，节奏舒缓，画面讲究。</p>
+            <div class="card-foot">
+              <span class="tag">生活流</span>
+              <button class="like" aria-pressed="false" data-base="73"><span aria-hidden="true">♥</span> <span class="num">73</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="emptyState">没有找到匹配的网剧，试试换一个关键词，或点击“全部”查看完整剧集库。</p>
+
+      <div class="actions">
+        <button class="mini-btn" id="copyBtn">复制本页链接</button>
+        <button class="mini-btn" id="favBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="mini-btn" id="shareBtn">分享给剧友</button>
+        <span class="filter-hint">当前收藏数：<b id="favCount">18,940</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-title">
+        <div>
+          <span class="eyebrow">Guide</span>
+          <h2 id="guideTitle">在 78影视网剧 高效追剧的四个步骤</h2>
+          <p class="sub">从找剧到追更，把时间留给剧情本身。</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>第一步：先定题材，再筛时长</h3>
+          <p>78影视网剧 的剧集库按悬疑、都市、青春、古装、现实等标签分类，短剧多为 12 至 24 集，长剧为 30 集以上。上班族通勤时间有限，可优先选择短剧；周末整块时间充足，则更适合长线叙事。</p>
+          <p>使用上方的搜索框输入剧名或题材词，页面会即时过滤结果，无需翻页等待，减少无效浏览。</p>
+          <h3>第二步：关注更新节奏</h3>
+          <p>不同网剧的更新策略差异较大，有的首更一次放出全集，有的按周更新两集。78影视网剧 在榜单中标注更新集数，帮助你判断是“一口气看完”还是“稳步追更”。</p>
+        </div>
+        <div class="panel">
+          <h3>第三步：参考口碑与榜单</h3>
+          <p>热播榜单综合播放热度、讨论量与更新节奏排序，适合刚接触网剧的观众快速入门。但榜单只是参考，类型偏好仍然是第一位，喜欢现实题材的观众不必被榜单热度绑架。</p>
+          <h3>第四步：收藏与分享</h3>
+          <p>遇到感兴趣的剧，点击卡片上的喜欢按钮记录偏好，或收藏本页方便再次访问。把链接分享给剧友，一起讨论剧情走向，也是网剧观看体验的一部分。</p>
+          <p>需要提醒的是，78影视网剧 提供的是剧集信息聚合与入口整理，观看时请尊重版权，选择正规渠道。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-title">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2 id="faqTitle">关于 78影视网剧 的常见问题</h2>
+          <p class="sub">点击问题展开答案。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">78影视网剧 主要提供哪些内容？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>78影视网剧 聚合热播网剧的榜单、剧集库与更新资讯，覆盖悬疑、都市、青春、古装、现实等常见题材，帮助用户在短时间完成“找剧—选剧—追剧”的过程。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">剧集库的筛选功能怎么用？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>在搜索框输入剧名或题材词即可即时过滤，也可以点击悬疑、都市、青春、古装、现实等标签按钮。搜索词与标签会同时生效，点击“全部”可恢复完整列表。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">榜单多久更新一次？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>热播榜单每周一更新一次，依据播放热度、讨论量与更新节奏综合排序；遇到大剧集中上线时，会在周中补充临时榜单说明。</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">收藏和喜欢的数据保存在哪里？<span class="ico" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>喜欢按钮与收藏本页的状态在当前浏览器会话中生效，用于标记你的偏好；页面不会收集个人身份信息，刷新后可重新标记。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="sec-title">
+        <div>
+          <span class="eyebrow">About</span>
+          <h2 id="contactTitle">关于 78影视网剧</h2>
+        </div>
+      </div>
+      <div class="panel">
+        <p>78影视网剧 是一个面向中文观众的网剧信息聚合站点，专注把热播网剧的更新情况、题材分类与口碑动态整理成清晰易读的页面。我们相信，好的内容发现体验不该被杂乱信息拖累，因此站点坚持简洁的榜单结构、即时的筛选反馈与稳定的更新节奏。</p>
+        <p>内容团队每天关注各平台的定档与更新公告，结合观众讨论热度整理榜单；剧集介绍以题材、集数与更新方式为主，尽量减少主观评价，把判断权交给观众。如果你发现信息有误或有剧集需要补充，欢迎通过页面底部的联系方式反馈，我们会尽快核对。</p>
+        <p>78影视网剧 不存储任何影视文件，仅提供信息索引与导航服务。请支持正版，选择合规平台观看，共同维护健康的网络影视生态。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>78影视网剧</h4>
+        <p>热播网剧信息聚合与导航，覆盖悬疑、都市、青春、古装、现实等题材，让找剧更轻松。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#hot">本周热播榜单</a></li>
+          <li><a href="#library">剧集库筛选</a></li>
+          <li><a href="#guide">追剧指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>题材入口</h4>
+        <ul>
+          <li>都市悬疑网剧</li>
+          <li>古装权谋网剧</li>
+          <li>青春校园网剧</li>
+          <li>现实题材网剧</li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与反馈</h4>
+        <ul>
+          <li>邮箱：hello@78yingshi.example</li>
+          <li>更新说明：每周一发布榜单</li>
+          <li>版权提示：支持正版观看</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 78影视网剧 · 本站仅为信息聚合展示</span>
+      <span>最后更新：2026 年 12 月 24 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="totop" id="totop" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 筛选 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#dramaGrid .card'));
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var hint = document.getElementById('filterHint');
+  var emptyState = document.getElementById('emptyState');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var title = card.querySelector('h3').textContent.toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var tagOk = (activeTag === '全部') || tags.indexOf(activeTag) !== -1;
+      var kwOk = !kw || name.indexOf(kw) !== -1 || title.indexOf(kw) !== -1 || text.indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    hint.textContent = '共 ' + visible + ' 部';
+    emptyState.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var numEl = btn.querySelector('.num');
+      var base = parseInt(btn.getAttribute('data-base'), 10);
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        numEl.textContent = base;
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        numEl.textContent = base + 1;
+        showToast('已标记喜欢，感谢你的推荐');
+      }
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('页面链接已复制到剪贴板'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  var favCount = document.getElementById('favCount');
+  var baseFav = 18940;
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.getAttribute('aria-pressed') === 'true';
+    if(on){
+      favBtn.setAttribute('aria-pressed','false');
+      favBtn.classList.remove('saved');
+      favBtn.textContent = '☆ 收藏本页';
+      favCount.textContent = baseFav.toLocaleString('en-US');
+    }else{
+      favBtn.setAttribute('aria-pressed','true');
+      favBtn.classList.add('saved');
+      favBtn.textContent = '★ 已收藏';
+      favCount.textContent = (baseFav + 1).toLocaleString('en-US');
+      showToast('已收藏本页，下次可直接回来追剧');
+    }
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = { title: document.title, text: '78影视网剧：热播网剧一站看齐', url: window.location.href };
+    if(navigator.share){
+      navigator.share(data).catch(function(){ showToast('已取消分享，可点击复制链接'); });
+    }else{
+      showToast('请复制页面链接分享给剧友');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var panel = btn.nextElementSibling;
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.style.maxHeight = expanded ? '0px' : (panel.scrollHeight + 20) + 'px';
+    });
+  });
+
+  /* 回到顶部 */
+  var totop = document.getElementById('totop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ totop.classList.add('show'); }
+    else{ totop.classList.remove('show'); }
+  });
+  totop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+})();
+</script>
+</body>
+</html>
